@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="vi">
 <head>
@@ -7,7 +6,279 @@
     <title>Cung Chúc Tân Xuân Đinh Mùi 2027 - Tết Nguyên Đán</title>
     <style>
         /* ==========================================================================
-           1. RESET & BIẾN MÀU SẮC HOÀNG GIA TẾT CỔ TRUYỀN (100% PURE CSS)
+           8. VÒNG QUAY MAY MẮN LÌ XÌ ĐẦU NĂM (24 Ô MỆNH GIÁ 10K - 50K)
+           ========================================================================== */
+        .wheel-section {
+            width: 100%;
+            max-width: 560px;
+            margin: 28px auto 0;
+        }
+
+        .wheel-card {
+            position: relative;
+            border-radius: 26px;
+            padding: 26px 16px 24px;
+            background: linear-gradient(180deg, rgba(127, 29, 29, 0.92) 0%, rgba(43, 5, 5, 0.96) 100%);
+            border: 2px solid rgba(253, 224, 71, 0.65);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65), 0 0 35px rgba(245, 158, 11, 0.2);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .wheel-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 14px;
+            border-radius: 999px;
+            background: rgba(253, 224, 71, 0.16);
+            border: 1px solid rgba(253, 224, 71, 0.45);
+            color: var(--gold-bright);
+            font-size: 11.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+            margin-bottom: 10px;
+        }
+
+        .wheel-title {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: clamp(20px, 5vw, 27px);
+            font-weight: 800;
+            color: var(--gold-bright);
+            margin-bottom: 6px;
+        }
+
+        .wheel-subtitle {
+            font-size: 13px;
+            color: rgba(254, 243, 199, 0.88);
+            max-width: 440px;
+            margin-bottom: 18px;
+            line-height: 1.55;
+        }
+
+        .wheel-stage {
+            position: relative;
+            width: min(320px, 82vw);
+            height: min(320px, 82vw);
+            margin: 6px auto 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        @media (min-width: 520px) {
+            .wheel-stage {
+                width: 350px;
+                height: 350px;
+            }
+        }
+
+        .wheel-stage.is-locked {
+            cursor: default;
+        }
+
+        /* Kim chỉ vàng tại đỉnh 12 giờ */
+        .wheel-pointer {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 15;
+            width: 34px;
+            height: 42px;
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.65));
+            pointer-events: none;
+            transform-origin: 50% 6px;
+        }
+
+        .wheel-pointer.tick-bounce {
+            animation: pointerTick 0.1s ease-out;
+        }
+
+        @keyframes pointerTick {
+            0% { transform: translateX(-50%) rotate(-18deg); }
+            100% { transform: translateX(-50%) rotate(0deg); }
+        }
+
+        #lucky-wheel-canvas {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            box-shadow: 0 0 0 5px #b45309, 0 0 0 8px #fde047, 0 14px 36px rgba(0, 0, 0, 0.75);
+        }
+
+        /* Tâm vòng quay kiêm nút bấm nhanh */
+        .wheel-center-hub {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 12;
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            border: 3px solid #fef08a;
+            background: radial-gradient(circle at 30% 30%, #dc2626, #7f1d1d 70%, #450a0a 100%);
+            color: #fde047;
+            font-weight: 800;
+            font-size: 12px;
+            line-height: 1.15;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4px;
+            box-shadow: 0 0 20px rgba(253, 224, 71, 0.55), inset 0 2px 6px rgba(255, 255, 255, 0.35);
+            cursor: pointer;
+            transition: transform 0.15s ease;
+        }
+
+        .wheel-center-hub:active {
+            transform: translate(-50%, -50%) scale(0.93);
+        }
+
+        .wheel-center-hub.is-stopping-mode {
+            background: radial-gradient(circle at 30% 30%, #f59e0b, #b45309 80%);
+            color: #2b0505;
+            animation: hubPulse 0.45s infinite alternate;
+        }
+
+        @keyframes hubPulse {
+            from { transform: translate(-50%, -50%) scale(0.97); box-shadow: 0 0 16px rgba(253, 224, 71, 0.6); }
+            to { transform: translate(-50%, -50%) scale(1.07); box-shadow: 0 0 30px rgba(253, 224, 71, 0.95); }
+        }
+
+        .wheel-action-btn {
+            width: 100%;
+            max-width: 310px;
+            padding: 13px 22px;
+            border-radius: 999px;
+            border: 2px solid #fef08a;
+            background: linear-gradient(135deg, #fde047 0%, #f59e0b 100%);
+            color: #450a0a;
+            font-size: 15px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            box-shadow: 0 8px 24px rgba(245, 158, 11, 0.45);
+            transition: transform 0.18s ease, filter 0.18s ease;
+        }
+
+        .wheel-action-btn:hover:not(:disabled) {
+            filter: brightness(1.06);
+        }
+
+        .wheel-action-btn:active:not(:disabled) {
+            transform: scale(0.97);
+        }
+
+        .wheel-action-btn.is-stop-state {
+            background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
+            color: #fef08a;
+            border-color: #fde047;
+            box-shadow: 0 0 26px rgba(239, 68, 68, 0.65);
+            animation: btnShake 0.4s infinite alternate;
+        }
+
+        @keyframes btnShake {
+            from { transform: scale(0.99); }
+            to { transform: scale(1.03); }
+        }
+
+        .wheel-action-btn:disabled {
+            opacity: 0.55;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        .wheel-hint-text {
+            margin-top: 10px;
+            font-size: 12px;
+            color: rgba(254, 243, 199, 0.75);
+        }
+
+        /* Phiếu xác nhận lộc lì xì sau khi quay xong (khóa cứng trên thiết bị) */
+        .prize-receipt {
+            display: none;
+            width: 100%;
+            margin-top: 16px;
+            padding: 18px 16px;
+            border-radius: 20px;
+            background: linear-gradient(160deg, rgba(153, 27, 27, 0.95), rgba(43, 5, 5, 0.98));
+            border: 1.5px dashed #fde047;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+            text-align: center;
+        }
+
+        .prize-receipt.is-visible {
+            display: block;
+            animation: fadeInUp 0.5s ease forwards;
+        }
+
+        .receipt-label {
+            font-size: 11.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #fde047;
+            margin-bottom: 4px;
+        }
+
+        .receipt-amount {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: clamp(30px, 8vw, 42px);
+            font-weight: 900;
+            background: linear-gradient(180deg, #ffffff 0%, #fde047 50%, #f59e0b 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 4px 0 8px;
+        }
+
+        .receipt-meta {
+            font-size: 12px;
+            color: rgba(254, 243, 199, 0.85);
+            line-height: 1.6;
+            margin-bottom: 14px;
+        }
+
+        .receipt-code-pill {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 8px;
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(253, 224, 71, 0.4);
+            font-family: monospace;
+            font-weight: 700;
+            color: #fde047;
+        }
+
+        .receipt-copy-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 10px 20px;
+            border-radius: 999px;
+            border: 1px solid #fde047;
+            background: linear-gradient(135deg, #fde047, #f59e0b);
+            color: #450a0a;
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .receipt-copy-btn:active {
+            transform: scale(0.96);
+        }
+
+        /* ==========================================================================
+           9. CÂU ĐỐI CHÂN TRANG & DẢI CHỮ CHẠY (MARQUEE) CỐ ĐỊNH ĐÁY MÀN HÌNH
            ========================================================================== */
         :root {
             --bg-velvet-dark: #2b0505;
@@ -802,6 +1073,15 @@
     <!-- Canvas hiệu ứng hoa mai/đào rơi và pháo hoa Giao thừa -->
     <canvas id="festive-canvas"></canvas>
 
+    <!--
+    ================================================================================
+    [TÙY CHỌN CHÈN FILE NHẠC MP3 RIÊNG]
+    Nếu bạn muốn dùng file MP3 (ví dụ: nhac-tet.mp3), hãy bỏ chú thích thẻ <audio>
+    ngay bên dưới và đặt file nhac-tet.mp3 cùng thư mục với file HTML này:
+    ================================================================================
+    -->
+    <!-- <audio id="tet-bgm" src="nhac-tet.mp3" loop preload="auto"></audio> -->
+
     <!-- Thanh công cụ trên cùng: Đồng hồ Việt Nam (GMT+7) & Nút nhạc nền Xuân -->
     <header class="top-bar">
         <div class="vn-clock-pill" aria-label="Thời gian chuẩn Việt Nam GMT+7">
@@ -905,6 +1185,52 @@
                     <span>📋</span>
                     <span>Sao chép lời chúc</span>
                 </button>
+            </div>
+        </section>
+
+        <!-- VÒNG QUAY MAY MẮN LÌ XÌ ĐẦU NĂM (24 Ô MỆNH GIÁ 10K - 50K, KHÓA 1 LẦN/THIẾT BỊ) -->
+        <section id="wheel-section" class="wheel-section" aria-label="Vòng quay may mắn lì xì đầu năm">
+            <div class="wheel-card">
+                <div class="wheel-badge">
+                    <span>🎡</span>
+                    <span>Lộc Xuân Đinh Mùi • 1 Lượt Duy Nhất / Thiết Bị</span>
+                </div>
+                <h2 class="wheel-title">Vòng Quay Lì Xì May Mắn</h2>
+                <p id="wheel-subtitle" class="wheel-subtitle">
+                    Bấm <strong>Quay Lì Xì</strong> để vòng quay tăng tốc cực nhanh, sau đó <strong>chạm vào vòng quay</strong> bất cứ lúc nào để dừng và nhận lộc 10K – 50K!
+                </p>
+
+                <div id="wheel-stage" class="wheel-stage" role="button" tabindex="0" aria-label="Chạm để quay hoặc dừng vòng quay lì xì">
+                    <!-- Kim chỉ vàng cố định ở đỉnh 12 giờ -->
+                    <svg id="wheel-pointer" class="wheel-pointer" viewBox="0 0 36 44" fill="none">
+                        <path d="M18 42L4 14C4 6.8 10.3 2 18 2C25.7 2 32 6.8 32 14L18 42Z" fill="#fde047" stroke="#7f1d1d" stroke-width="2.5"/>
+                        <circle cx="18" cy="13" r="5" fill="#991b1b" stroke="#fef08a" stroke-width="1.5"/>
+                    </svg>
+
+                    <canvas id="lucky-wheel-canvas"></canvas>
+
+                    <button id="wheel-center-hub" type="button" class="wheel-center-hub">
+                        QUAY<br>NGAY
+                    </button>
+                </div>
+
+                <button id="wheel-action-btn" type="button" class="wheel-action-btn">
+                    🧧 QUAY LÌ XÌ NGAY
+                </button>
+                <p id="wheel-hint-text" class="wheel-hint-text">
+                    Mỗi thiết bị chỉ được quay 1 lần duy nhất • Mệnh giá 10.000đ – 50.000đ
+                </p>
+
+                <!-- Phiếu xác nhận kết quả trúng thưởng (hiển thị sau khi quay và lưu vĩnh viễn trên thiết bị) -->
+                <div id="prize-receipt" class="prize-receipt" aria-live="polite">
+                    <div class="receipt-label">🎉 Phiếu Xác Nhận Lộc Lì Xì Tết 2027 🎉</div>
+                    <div id="receipt-amount" class="receipt-amount">20.000đ</div>
+                    <div id="receipt-meta" class="receipt-meta"></div>
+                    <button id="receipt-copy-btn" type="button" class="receipt-copy-btn">
+                        <span>📋</span>
+                        <span>Sao chép phiếu nhận lộc</span>
+                    </button>
+                </div>
             </div>
         </section>
 
@@ -1303,6 +1629,16 @@
         }
 
         function startBgm() {
+            // Nếu bạn đã bỏ chú thích thẻ <audio id="tet-bgm"> ở trên, hàm này sẽ ưu tiên phát file MP3 của bạn:
+            const customAudio = document.getElementById('tet-bgm');
+            if (customAudio) {
+                customAudio.play().then(() => {
+                    isBgmPlaying = true;
+                    updateBgmUI();
+                }).catch(() => {});
+                return;
+            }
+
             initAudioContext();
             if (isBgmPlaying) return;
             isBgmPlaying = true;
@@ -1311,6 +1647,10 @@
         }
 
         function stopBgm() {
+            const customAudio = document.getElementById('tet-bgm');
+            if (customAudio) {
+                customAudio.pause();
+            }
             isBgmPlaying = false;
             if (bgmTimer) {
                 clearTimeout(bgmTimer);
@@ -1330,7 +1670,413 @@
 
         /**
          * ============================================================================
-         * 5. HIỆU ỨNG CANVAS: HOA MAI VÀNG / HOA ĐÀO RƠI & PHÁO HOA GIAO THỪA
+         * 6. VÒNG QUAY MAY MẮN LÌ XÌ 24 Ô (10K - 50K), QUAY NHANH & CHẠM ĐỂ DỪNG
+         *    KHÓA CỨNG 1 LƯỢT DUY NHẤT CHO MỖI THIẾT BỊ
+         * ============================================================================
+         */
+        const WHEEL_STORAGE_KEY = 'tet_2027_lucky_wheel_lock_v1';
+
+        // 24 ô dày đặc mệnh giá từ 10K đến 50K (phân bổ xen kẽ đẹp mắt, 10K-25K nhiều hơn 30K-50K)
+        const WHEEL_SEGMENTS = [
+            { label: '10K', value: '10.000đ', color: '#991b1b', text: '#fde047' },
+            { label: '20K', value: '20.000đ', color: '#f59e0b', text: '#2b0505' },
+            { label: '15K', value: '15.000đ', color: '#7f1d1d', text: '#fef08a' },
+            { label: '30K', value: '30.000đ', color: '#fde047', text: '#450a0a' },
+            { label: '10K', value: '10.000đ', color: '#b91c1c', text: '#fde047' },
+            { label: '25K', value: '25.000đ', color: '#d97706', text: '#ffffff' },
+            { label: '15K', value: '15.000đ', color: '#991b1b', text: '#fde047' },
+            { label: '50K', value: '50.000đ', color: '#dc2626', text: '#fef08a' },
+            { label: '10K', value: '10.000đ', color: '#f59e0b', text: '#2b0505' },
+            { label: '20K', value: '20.000đ', color: '#7f1d1d', text: '#fde047' },
+            { label: '15K', value: '15.000đ', color: '#fde047', text: '#450a0a' },
+            { label: '35K', value: '35.000đ', color: '#991b1b', text: '#fde047' },
+            { label: '10K', value: '10.000đ', color: '#d97706', text: '#ffffff' },
+            { label: '25K', value: '25.000đ', color: '#7f1d1d', text: '#fde047' },
+            { label: '20K', value: '20.000đ', color: '#f59e0b', text: '#2b0505' },
+            { label: '40K', value: '40.000đ', color: '#b91c1c', text: '#fef08a' },
+            { label: '10K', value: '10.000đ', color: '#fde047', text: '#450a0a' },
+            { label: '15K', value: '15.000đ', color: '#991b1b', text: '#fde047' },
+            { label: '20K', value: '20.000đ', color: '#d97706', text: '#ffffff' },
+            { label: '45K', value: '45.000đ', color: '#7f1d1d', text: '#fde047' },
+            { label: '10K', value: '10.000đ', color: '#f59e0b', text: '#2b0505' },
+            { label: '25K', value: '25.000đ', color: '#991b1b', text: '#fde047' },
+            { label: '15K', value: '15.000đ', color: '#fde047', text: '#450a0a' },
+            { label: '30K', value: '30.000đ', color: '#b91c1c', text: '#fde047' }
+        ];
+
+        const wheelCanvas = document.getElementById('lucky-wheel-canvas');
+        const wheelCtx = wheelCanvas.getContext('2d');
+        const wheelStageEl = document.getElementById('wheel-stage');
+        const wheelActionBtn = document.getElementById('wheel-action-btn');
+        const wheelCenterHub = document.getElementById('wheel-center-hub');
+        const wheelPointerEl = document.getElementById('wheel-pointer');
+
+        // Trạng thái vòng quay: 'IDLE' | 'FAST_SPIN' | 'DECELERATING' | 'LOCKED'
+        let wheelState = 'IDLE';
+        let currentWheelAngle = 0; // radian
+        let angularVelocity = 0;   // rad/frame
+        let lastSliceIndex = -1;
+
+        // Biến nội suy giảm tốc mượt khi người dùng chạm dừng
+        let decelStartTime = 0;
+        let decelDuration = 3000;
+        let decelStartAngle = 0;
+        let decelTargetAngle = 0;
+        let savedSpinRecord = null;
+
+        function getDeviceFingerprint() {
+            const raw = [
+                navigator.userAgent || '',
+                navigator.language || '',
+                screen.width + 'x' + screen.height,
+                new Date().getTimezoneOffset()
+            ].join('|');
+            let hash = 0;
+            for (let i = 0; i < raw.length; i++) {
+                hash = ((hash << 5) - hash) + raw.charCodeAt(i);
+                hash |= 0;
+            }
+            return 'DEV-' + Math.abs(hash).toString(36).toUpperCase();
+        }
+
+        function readCookie(name) {
+            const match = document.cookie.match(new RegExp('(?:^|; )' + name + '=([^;]*)'));
+            return match ? decodeURIComponent(match[1]) : null;
+        }
+
+        function writeCookie(name, value) {
+            const expires = new Date('2028-01-01T00:00:00Z').toUTCString();
+            document.cookie = `${name}=${encodeURIComponent(value)}; expires=${expires}; path=/; SameSite=Lax`;
+        }
+
+        function loadSavedSpinRecord() {
+            try {
+                const raw = localStorage.getItem(WHEEL_STORAGE_KEY)
+                    || sessionStorage.getItem(WHEEL_STORAGE_KEY)
+                    || readCookie(WHEEL_STORAGE_KEY);
+                if (!raw) return null;
+                const parsed = JSON.parse(raw);
+                if (parsed && parsed.claimed && parsed.prizeValue) {
+                    // Đồng bộ lại cả 3 kho lưu trữ để chống xóa từng phần
+                    saveSpinRecord(parsed);
+                    return parsed;
+                }
+            } catch (e) {}
+            return null;
+        }
+
+        function saveSpinRecord(record) {
+            const serialized = JSON.stringify(record);
+            try { localStorage.setItem(WHEEL_STORAGE_KEY, serialized); } catch (e) {}
+            try { sessionStorage.setItem(WHEEL_STORAGE_KEY, serialized); } catch (e) {}
+            try { writeCookie(WHEEL_STORAGE_KEY, serialized); } catch (e) {}
+        }
+
+        function getVietnamTimeString() {
+            try {
+                return new Intl.DateTimeFormat('vi-VN', {
+                    timeZone: 'Asia/Ho_Chi_Minh',
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    second: '2-digit',
+                    day: '2-digit',
+                    month: '2-digit',
+                    year: 'numeric',
+                    hour12: false
+                }).format(new Date());
+            } catch (e) {
+                return new Date().toLocaleString('vi-VN');
+            }
+        }
+
+        function playWheelTickSound() {
+            if (!audioCtx) return;
+            try {
+                const now = audioCtx.currentTime;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(920, now);
+                osc.frequency.exponentialRampToValueAtTime(320, now + 0.035);
+                gain.gain.setValueAtTime(0.06, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.04);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(now);
+                osc.stop(now + 0.045);
+            } catch (e) {}
+        }
+
+        function playWinFanfare() {
+            initAudioContext();
+            if (!audioCtx) return;
+            const chord = [523.25, 659.25, 783.99, 1046.5, 1318.51];
+            chord.forEach((freq, i) => {
+                setTimeout(() => playZitherTone(freq, 0.55), i * 110);
+            });
+        }
+
+        function setupWheelCanvas() {
+            const rect = wheelStageEl.getBoundingClientRect();
+            const size = Math.max(260, Math.floor(rect.width || 320));
+            const dpr = Math.min(window.devicePixelRatio || 1, 3);
+            wheelCanvas.width = size * dpr;
+            wheelCanvas.height = size * dpr;
+            wheelCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            drawLuckyWheel(size);
+        }
+
+        function drawLuckyWheel(logicalSize) {
+            const size = logicalSize || (wheelCanvas.width / Math.min(window.devicePixelRatio || 1, 3));
+            const cx = size / 2;
+            const cy = size / 2;
+            const outerRadius = cx - 4;
+            const rimWidth = 14;
+            const wheelRadius = outerRadius - rimWidth;
+            const total = WHEEL_SEGMENTS.length;
+            const arc = (Math.PI * 2) / total;
+
+            wheelCtx.clearRect(0, 0, size, size);
+
+            // 1. Vành ngoài vàng kim sang trọng
+            const rimGrad = wheelCtx.createLinearGradient(0, 0, size, size);
+            rimGrad.addColorStop(0, '#fef08a');
+            rimGrad.addColorStop(0.5, '#d97706');
+            rimGrad.addColorStop(1, '#fde047');
+            wheelCtx.beginPath();
+            wheelCtx.arc(cx, cy, outerRadius, 0, Math.PI * 2);
+            wheelCtx.fillStyle = rimGrad;
+            wheelCtx.fill();
+
+            // 2. Vẽ 24 nan quạt dày đặc
+            for (let i = 0; i < total; i++) {
+                const seg = WHEEL_SEGMENTS[i];
+                const startAngle = currentWheelAngle + i * arc;
+                const endAngle = startAngle + arc;
+
+                wheelCtx.beginPath();
+                wheelCtx.moveTo(cx, cy);
+                wheelCtx.arc(cx, cy, wheelRadius, startAngle, endAngle);
+                wheelCtx.closePath();
+                wheelCtx.fillStyle = seg.color;
+                wheelCtx.fill();
+
+                wheelCtx.lineWidth = 1.2;
+                wheelCtx.strokeStyle = 'rgba(254, 240, 138, 0.65)';
+                wheelCtx.stroke();
+
+                // Vẽ chữ mệnh giá hướng tâm sắc nét
+                wheelCtx.save();
+                wheelCtx.translate(cx, cy);
+                wheelCtx.rotate(startAngle + arc / 2);
+                wheelCtx.textAlign = 'right';
+                wheelCtx.textBaseline = 'middle';
+                wheelCtx.fillStyle = seg.text;
+                const fontSize = Math.max(11, Math.round(size * 0.041));
+                wheelCtx.font = `800 ${fontSize}px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif`;
+                wheelCtx.fillText(seg.label, wheelRadius - 10, 0);
+                wheelCtx.restore();
+            }
+
+            // 3. Vẽ 24 đinh tán phát sáng quanh vành vàng
+            for (let i = 0; i < total; i++) {
+                const dotAngle = currentWheelAngle + i * arc;
+                const dx = cx + Math.cos(dotAngle) * (outerRadius - rimWidth / 2);
+                const dy = cy + Math.sin(dotAngle) * (outerRadius - rimWidth / 2);
+                wheelCtx.beginPath();
+                wheelCtx.arc(dx, dy, 2.6, 0, Math.PI * 2);
+                wheelCtx.fillStyle = i % 2 === 0 ? '#ffffff' : '#7f1d1d';
+                wheelCtx.fill();
+            }
+        }
+
+        // Tính chỉ số ô nằm ngay dưới kim chỉ ở đỉnh 12 giờ (-Math.PI / 2)
+        function getSegmentIndexAtPointer(angle) {
+            const total = WHEEL_SEGMENTS.length;
+            const arc = (Math.PI * 2) / total;
+            const pointerAngle = -Math.PI / 2;
+            const normalized = ((pointerAngle - angle) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
+            return Math.floor(normalized / arc) % total;
+        }
+
+        function triggerPointerTick() {
+            wheelPointerEl.classList.remove('tick-bounce');
+            void wheelPointerEl.offsetWidth;
+            wheelPointerEl.classList.add('tick-bounce');
+            playWheelTickSound();
+        }
+
+        function startFastSpin() {
+            if (wheelState !== 'IDLE' || savedSpinRecord) return;
+            initAudioContext();
+
+            wheelState = 'FAST_SPIN';
+            angularVelocity = 0.42; // Tốc độ quay cực nhanh (~4 vòng/giây)
+
+            // Ghi nhận ngay trạng thái đã kích hoạt lượt quay trên thiết bị để chống F5 gian lận
+            const pendingRecord = {
+                claimed: true,
+                status: 'IN_PROGRESS',
+                prizeValue: '20.000đ',
+                segmentIndex: 1,
+                code: 'LX27-' + Math.random().toString(36).substring(2, 7).toUpperCase(),
+                timeVN: getVietnamTimeString(),
+                device: getDeviceFingerprint()
+            };
+            saveSpinRecord(pendingRecord);
+
+            wheelCenterHub.classList.add('is-stopping-mode');
+            wheelCenterHub.innerHTML = 'CHẠM<br>DỪNG';
+
+            wheelActionBtn.classList.add('is-stop-state');
+            wheelActionBtn.textContent = '✋ CHẠM ĐỂ DỪNG NGAY!';
+            document.getElementById('wheel-hint-text').textContent =
+                'Vòng quay đang chạy tốc độ cao — Chạm vào vòng quay hoặc nút đỏ để dừng!';
+        }
+
+        function requestStopWheel() {
+            if (wheelState !== 'FAST_SPIN') return;
+
+            wheelState = 'DECELERATING';
+            wheelCenterHub.classList.remove('is-stopping-mode');
+            wheelCenterHub.innerHTML = 'ĐANG<br>DỪNG';
+
+            wheelActionBtn.classList.remove('is-stop-state');
+            wheelActionBtn.disabled = true;
+            wheelActionBtn.textContent = '⏳ ĐANG HÃM PHANH...';
+
+            // Hãm phanh mượt mà thêm khoảng 2.5 - 3.5 vòng rồi dừng chính xác tại một ô ngẫu nhiên
+            const extraTurns = (2.5 + Math.random() * 1.2) * Math.PI * 2;
+            decelStartAngle = currentWheelAngle;
+            decelTargetAngle = currentWheelAngle + extraTurns;
+            decelStartTime = performance.now();
+            decelDuration = 2800 + Math.random() * 600;
+        }
+
+        function finalizeWheelPrize(winningIndex) {
+            wheelState = 'LOCKED';
+            const prize = WHEEL_SEGMENTS[winningIndex];
+            const existing = loadSavedSpinRecord();
+
+            const finalRecord = {
+                claimed: true,
+                status: 'COMPLETED',
+                prizeValue: prize.value,
+                prizeLabel: prize.label,
+                segmentIndex: winningIndex,
+                code: (existing && existing.code) || ('LX27-' + Math.random().toString(36).substring(2, 7).toUpperCase()),
+                timeVN: getVietnamTimeString(),
+                device: getDeviceFingerprint()
+            };
+
+            savedSpinRecord = finalRecord;
+            saveSpinRecord(finalRecord);
+
+            applyLockedWheelUI(finalRecord, true);
+        }
+
+        function applyLockedWheelUI(record, celebrateNow) {
+            wheelState = 'LOCKED';
+            wheelStageEl.classList.add('is-locked');
+            wheelCenterHub.classList.remove('is-stopping-mode');
+            wheelCenterHub.innerHTML = 'ĐÃ<br>NHẬN';
+            wheelCenterHub.disabled = true;
+
+            wheelActionBtn.classList.remove('is-stop-state');
+            wheelActionBtn.disabled = true;
+            wheelActionBtn.textContent = '🔒 ĐÃ SỬ DỤNG LƯỢT QUAY';
+
+            document.getElementById('wheel-subtitle').innerHTML =
+                'Thiết bị này đã hoàn tất lượt quay lộc đầu năm. Chúc mừng bạn nhận được phong bao lì xì may mắn!';
+            document.getElementById('wheel-hint-text').textContent =
+                'Mỗi thiết bị chỉ được quay 1 lần duy nhất • Lượt quay đã được khóa';
+
+            // Xoay bánh xe đến đúng góc của ô đã trúng (nếu tải lại trang)
+            if (typeof record.segmentIndex === 'number') {
+                const total = WHEEL_SEGMENTS.length;
+                const arc = (Math.PI * 2) / total;
+                currentWheelAngle = -Math.PI / 2 - (record.segmentIndex + 0.5) * arc;
+                drawLuckyWheel();
+            }
+
+            // Hiển thị phiếu xác nhận lộc lì xì
+            const receiptEl = document.getElementById('prize-receipt');
+            document.getElementById('receipt-amount').textContent = record.prizeValue;
+            document.getElementById('receipt-meta').innerHTML = `
+                Mã phiếu lộc: <span class="receipt-code-pill">${record.code}</span><br>
+                Thời gian quay (GMT+7): <strong>${record.timeVN}</strong><br>
+                Mã thiết bị: <span>${record.device}</span>
+            `;
+            receiptEl.classList.add('is-visible');
+
+            if (celebrateNow) {
+                playWinFanfare();
+                for (let i = 0; i < 4; i++) {
+                    setTimeout(launchFirework, i * 250);
+                }
+            }
+        }
+
+        function updateWheelAnimation(now) {
+            if (wheelState === 'FAST_SPIN') {
+                currentWheelAngle = (currentWheelAngle + angularVelocity) % (Math.PI * 2);
+                drawLuckyWheel();
+
+                const idx = getSegmentIndexAtPointer(currentWheelAngle);
+                if (idx !== lastSliceIndex) {
+                    lastSliceIndex = idx;
+                    triggerPointerTick();
+                }
+            } else if (wheelState === 'DECELERATING') {
+                const elapsed = now - decelStartTime;
+                const t = Math.min(1, elapsed / decelDuration);
+                // Đường cong giảm tốc quán tính vật lý mượt mà (easeOutQuart)
+                const easeOut = 1 - Math.pow(1 - t, 4);
+                currentWheelAngle = decelStartAngle + (decelTargetAngle - decelStartAngle) * easeOut;
+                drawLuckyWheel();
+
+                const idx = getSegmentIndexAtPointer(currentWheelAngle);
+                if (idx !== lastSliceIndex) {
+                    lastSliceIndex = idx;
+                    triggerPointerTick();
+                }
+
+                if (t >= 1) {
+                    const finalIdx = getSegmentIndexAtPointer(currentWheelAngle);
+                    finalizeWheelPrize(finalIdx);
+                }
+            }
+            requestAnimationFrame(updateWheelAnimation);
+        }
+
+        function handleWheelUserInteraction(e) {
+            if (e) e.stopPropagation();
+            if (wheelState === 'IDLE' && !savedSpinRecord) {
+                startFastSpin();
+            } else if (wheelState === 'FAST_SPIN') {
+                requestStopWheel();
+            }
+        }
+
+        wheelStageEl.addEventListener('click', handleWheelUserInteraction);
+        wheelActionBtn.addEventListener('click', handleWheelUserInteraction);
+
+        document.getElementById('receipt-copy-btn').addEventListener('click', () => {
+            if (!savedSpinRecord) return;
+            const receiptText = [
+                '🧧 PHIẾU XÁC NHẬN LỘC LÌ XÌ TẾT ĐINH MÙI 2027 🧧',
+                `💰 Mệnh giá trúng thưởng: ${savedSpinRecord.prizeValue}`,
+                `🔖 Mã xác nhận: ${savedSpinRecord.code}`,
+                `🕒 Thời gian (GMT+7): ${savedSpinRecord.timeVN}`,
+                `📱 Thiết bị: ${savedSpinRecord.device}`,
+                '✨ Cung Chúc Tân Xuân • An Khang Thịnh Vượng ✨'
+            ].join('\n');
+            copyTextToClipboard(receiptText);
+        });
+
+        /**
+         * ============================================================================
+         * 7. KHỞI TẠO SỰ KIỆN & CHẠY NGAY KHI TẢI TRANG
          * ============================================================================
          */
         const canvas = document.getElementById('festive-canvas');
@@ -1516,16 +2262,25 @@
         window.addEventListener('resize', () => {
             resizeCanvas();
             initPetals();
+            setupWheelCanvas();
         });
 
-        // Khởi chạy đồng hồ & hiệu ứng ngay lập tức
+        // Khởi chạy đồng hồ, kiểm tra khóa thiết bị & hiệu ứng ngay lập tức
         resizeCanvas();
         initPetals();
+        setupWheelCanvas();
+
+        savedSpinRecord = loadSavedSpinRecord();
+        if (savedSpinRecord) {
+            applyLockedWheelUI(savedSpinRecord, false);
+        }
+
         updateCountdownTimer();
         setInterval(updateCountdownTimer, 250);
 
         window.onload = function () {
             renderCanvasLoop();
+            requestAnimationFrame(updateWheelAnimation);
         };
     </script>
 </body>
